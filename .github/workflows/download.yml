@@ -2,8 +2,12 @@ name: NHK Radio Download
 
 on:
   schedule:
-    - cron: '0 23 * * *'   # JST 8:00 - p01 / gendai-english
-    - cron: '0 0 * * *'    # JST 9:00 - business-english (放送終了直後の取りこぼし対策で1時間後ろ倒し)
+    - cron: '37 22 * * *'  # JST 7:37 - p01 / gendai-english (本命)
+    - cron: '37 1 * * *'   # JST 10:37 - p01 / gendai-english (リトライ)
+    - cron: '37 4 * * *'   # JST 13:37 - p01 / gendai-english (リトライ)
+    - cron: '23 0 * * *'   # JST 9:23 - business-english (放送終了直後の取りこぼし対策で1時間後ろ倒し)
+    - cron: '23 3 * * *'   # JST 12:23 - business-english (リトライ)
+    - cron: '23 6 * * *'   # JST 15:23 - business-english (リトライ)
   workflow_dispatch:
 
 permissions:
@@ -11,7 +15,7 @@ permissions:
 
 jobs:
   download-morning:
-    if: github.event.schedule == '0 23 * * *' || github.event_name == 'workflow_dispatch'
+    if: github.event.schedule == '37 22 * * *' || github.event.schedule == '37 1 * * *' || github.event.schedule == '37 4 * * *' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
@@ -56,7 +60,7 @@ jobs:
           git push
 
   download-business-english:
-    if: github.event.schedule == '0 0 * * *' || github.event_name == 'workflow_dispatch'
+    if: github.event.schedule == '23 0 * * *' || github.event.schedule == '23 3 * * *' || github.event.schedule == '23 6 * * *' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
